@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Дизайн интерьеров · Просмотр проекта</title>
-<style>body{background:#f8f6f1;color:#45362a;text-align:center;margin:38vh auto;font:24px/1.5 Georgia;max-width:28em;padding:1em}</style></head>
+<style>body{background:#f4eae0;color:#702e3a;text-align:center;margin:38vh auto;font:24px/1.5 Georgia;max-width:28em;padding:1em}</style></head>
 <body><p id="msg" role="status">Открываем портфолио…</p>
 <script>
 (async()=>{
@@ -13,7 +13,7 @@
  try{
  const raw=Uint8Array.from(atob(fragment.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
- const response=await fetch('preview.bin');
+ const response=await fetch('preview.bin?v=20261230-powder',{cache:'no-cache'});
  if(!response.ok)throw Error();
  const bytes=new Uint8Array(await response.arrayBuffer());
  const page=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
